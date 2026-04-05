@@ -1,7 +1,8 @@
 <template>
   <nav>
-    <router-link to="/">Register</router-link> |
-    <router-link to="/about">DATA</router-link>
+    <router-link to="/">Home</router-link> |
+    <router-link to="/about">DATA</router-link> |
+    <router-link to="/shop">SHOP</router-link>
   </nav>
   <router-view/>
 </template>
