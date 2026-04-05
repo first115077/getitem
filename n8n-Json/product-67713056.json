@@ -1,0 +1,204 @@
+{
+  "name": "product-67713056",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "data",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        -176
+      ],
+      "id": "9b9e3382-5b7d-4811-9b49-b3dd555b3bae",
+      "name": "Webhook",
+      "webhookId": "f5658d1e-5187-449c-9000-340458c50fc2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1WYJ8T_lTzOEAEZm4BvMHoP1Omi7qWGGqZ_nS1Tfeh1w",
+          "mode": "list",
+          "cachedResultName": "Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WYJ8T_lTzOEAEZm4BvMHoP1Omi7qWGGqZ_nS1Tfeh1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Products_67713056",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WYJ8T_lTzOEAEZm4BvMHoP1Omi7qWGGqZ_nS1Tfeh1w/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        -160
+      ],
+      "id": "cee4b330-48d2-4014-9ec9-169412d3fae3",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "52fXuTj9ntpC7ULf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc1cba8c-d6a2-434e-bb5f-f4f480340144",
+              "name": "number",
+              "value": "={{ $json['รหัสสินค้า '] }}",
+              "type": "string"
+            },
+            {
+              "id": "a45ad5fb-6dbf-4d3f-af25-5cb7d32ac9d5",
+              "name": "name",
+              "value": "={{ $json['ชื่อสินค้า'] }}",
+              "type": "string"
+            },
+            {
+              "id": "164461da-74a0-49f4-96fe-6393e398bfe9",
+              "name": "qty",
+              "value": "={{ $json['จำนวน'] }}",
+              "type": "number"
+            },
+            {
+              "id": "9f363516-64fd-4420-bef7-d0c709f1584b",
+              "name": "p",
+              "value": "={{ $json['ราคา'] }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -160
+      ],
+      "id": "a3dd27fa-7f5c-474d-ac6e-d05ea5f8965e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        864,
+        -160
+      ],
+      "id": "5ca3e2c7-7cc6-4da1-8f3f-72b9ad4cbc80",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "วงศพัทฑ์ หังษาบุตร 67713056"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        -352
+      ],
+      "typeVersion": 1,
+      "id": "826b687a-d802-4ed4-9a66-003ddf02ab69",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "sendTo": "wongsapat178844@gmail.com",
+        "subject": "รายการซื้อ",
+        "message": "={{ $json.p }}{{ $json.number }}{{ $json.name }}{{ $json.qty }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        -160
+      ],
+      "id": "85b87750-3cd3-428c-929b-36fa08f893af",
+      "name": "Send a message",
+      "webhookId": "70646f30-5af9-4b2e-b0f5-4cb4f5888714",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hg560EcHUXLhSTlr",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b25a3982-84f5-4630-aa06-4f5816f99b92",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "614e8548cf529610662898c4ec4015f1b4cc5d6e03bc408a665d47dfdd9bdecf"
+  },
+  "id": "368Bzy3eIkRemLKN",
+  "tags": []
+}
